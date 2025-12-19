@@ -9,5 +9,10 @@
     <div>
         {{ "hello world" }}
     </div>
+    <div>
+        @foreach
+        {{ "All Books"  }}
+        @endforeach
+    </div>
 </body>
 </html>
