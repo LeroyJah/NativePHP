@@ -49,8 +49,10 @@
                 </nav>
             @endif
         </header>
-        <div class="fixed top-0 left-0 w-full bg-red-500">>
-
+        <div class="text-white w-full pt-[var(--inset-top)]">
+            <div style="height:30px; background-color:red; text-align: center">
+                { Junior Developer }
+            </div>
         </div>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
