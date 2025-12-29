@@ -51,11 +51,11 @@
             @endif
         </header>
         <div class="text-white w-full pt-[var(--inset-top)]">
-            <div style="height:30px; background-color:red; text-align: center; border-radius: 2px;">
+            <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
                 { Junior Developer }
             </div>
-            <div class="flex justify-center">
-                <button class="button">
+            <div class="flex flex-col justify-center">
+                <button class="button" onClick="alert('Greetings Milord')">
                     click me
                 </button>
             </div>
@@ -279,6 +279,14 @@
                     <div class="absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
                 </div>
             </main>
+        </div>
+        <div style="width: 100%; display: flex; justify-content: space-between; margin: 10px;">
+            <div>
+                <img src="{{ asset('IMG/Student.png') }}" alt="" style="width: 150px; height: 150px;">
+            </div>
+            <div>
+                <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 150px; height: 150px;">
+            </div>
         </div>
 
         @if (Route::has('login'))
