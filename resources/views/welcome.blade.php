@@ -60,6 +60,17 @@
                 </button>
             </div>
         </div>
+         <!-- flip-card -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="{{ asset('IMG/Student.png') }}" alt="" style="width: 200px; height: 240px">
+                </div>
+                <div class="flip-card-back">
+                    <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 200px; height: 240px">
+                </div>
+            </div>
+        </div>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-12 lg:p-20 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
@@ -279,14 +290,6 @@
                     <div class="absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
                 </div>
             </main>
-        </div>
-        <div style="width: 100%; display: flex; justify-content: space-between; margin: 10px;">
-            <div>
-                <img src="{{ asset('IMG/Student.png') }}" alt="" style="width: 150px; height: 150px;">
-            </div>
-            <div>
-                <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 150px; height: 150px;">
-            </div>
         </div>
 
         @if (Route::has('login'))
