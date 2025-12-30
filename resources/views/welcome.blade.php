@@ -58,7 +58,7 @@
                 <button class="button" onClick="alert('Greetings Milord')">
                     JavaScript Alert
                 </button>
-                <livewire:click-event />
+                <livewire:click-event/>
             </div>
         </div>
          <!-- flip-card -->

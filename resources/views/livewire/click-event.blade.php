@@ -1,4 +1,4 @@
-<div>
+<div class="flex justify-center">
     <button class="button" type="button" wire:click="camera">
         LiveWire Click
     </button>
