@@ -56,8 +56,9 @@
             </div>
             <div class="flex flex-col justify-center">
                 <button class="button" onClick="alert('Greetings Milord')">
-                    click me
+                    JavaScript Alert
                 </button>
+                <livewire:click-event />
             </div>
         </div>
          <!-- flip-card -->

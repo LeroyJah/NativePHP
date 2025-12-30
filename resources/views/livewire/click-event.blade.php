@@ -1,0 +1,7 @@
+<div>
+    <button class="button" type="button" wire:click="camera">
+        LiveWire Click
+    </button>
+
+    {{-- If you look to others for fulfillment, you will never truly be fulfilled. --}}
+</div>
