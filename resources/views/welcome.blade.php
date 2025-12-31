@@ -50,7 +50,7 @@
                 </nav>
             @endif
         </header>
-        <div class="text-white w-full pt-[var(--inset-top)]">
+        <div style="display: flex; justify-content: space-between flex-direction: column">
             <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
                 { Junior Developer }
             </div>
@@ -58,8 +58,8 @@
                 <button class="button" onClick="alert('Greetings Milord')">
                     JavaScript Alert
                 </button>
-                <livewire:click-event/>
             </div>
+            <livewire:click-event/>
         </div>
          <!-- flip-card -->
         <div class="flip-card">
