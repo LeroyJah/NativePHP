@@ -50,28 +50,21 @@
                 </nav>
             @endif
         </header>
-        <div style="display: flex; justify-content: space-between flex-direction: column">
+        <div style="display: flex; justify-content: space-between; flex-direction: column; color: white; width: 100%;">
             <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
                 { Junior Developer }
             </div>
+            <!-- javascript alert() method -->
             <div class="flex flex-col justify-center">
                 <button class="button" onClick="alert('Greetings Milord')">
                     JavaScript Alert
                 </button>
             </div>
-            <livewire:click-event/>
+            <!-- activate camera API -->
+            <livewire:camera-event/>
         </div>
          <!-- flip-card -->
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img src="{{ asset('IMG/Student.png') }}" alt="" style="width: 200px; height: 240px">
-                </div>
-                <div class="flip-card-back">
-                    <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 200px; height: 240px">
-                </div>
-            </div>
-        </div>
+        <livewire:flip-card/>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-12 lg:p-20 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
