@@ -32,11 +32,13 @@
     <div style="display: flex; justify-content: space-between; margin: 0 0 10px;">
         <button class="roleButton" wire:click="changeRole('Student')">Student</button>
         <button class="roleButton" wire:click="changeRole('Junior')">Junior</button>
-        <button class="roleButton" wire:click="goHome()">Senior</button>
+        <button class="roleButton" wire:click="changeRole('Senior')">Senior</button>
     </div>
     <div style="background-color: white; width: 100%;">
         {{ $role }}
     </div>
-
+    <div style="display: flex; justify-content: center; padding: 10px;">
+        <button class="roleButton" wire:click="goHome()">Flip Card Counting</button>
+    </div>
     {{-- The Master doesn't talk, he acts. --}}
 </div>
