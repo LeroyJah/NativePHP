@@ -10,10 +10,10 @@
         {{ "hello world" }}
     </div>
     <div>
-
         <div style="width:20px; height:20p; background-color: red;">
             {}
         </div>
     </div>
+    <livewire:homeButton/>
 </body>
 </html>
