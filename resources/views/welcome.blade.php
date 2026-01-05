@@ -52,7 +52,7 @@
         </header>
         <div style="display: flex; justify-content: space-between; flex-direction: column; color: white; width: 100%;">
             <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
-                { Junior Developer }
+                {{ '{ Master Jah }' }}
             </div>
             <!-- javascript alert() method -->
             <div class="flex flex-col justify-center">
