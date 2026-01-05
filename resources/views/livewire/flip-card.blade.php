@@ -3,8 +3,11 @@
     <div class="flip-card" wire:click="toggleStatus">
         <!-- flip-card-inner -->
         <div class="{{ $buttonStatus ? 'flip-card-inner' : 'flip-card-inner-click' }}">
+
+
+
             <!-- flip-card-front -->
-             @if ($count === 9 || $count === 10)
+             @if ($count === 9 || $count === 10 || $count === 19 || $count === 20) <!-- can i make it so that it responds to 'Senior' and 'Junior', instead of $count?-->
             <div class="flip-card-front">
                 <img src="{{ asset('IMG/Senior.png') }}" alt="" style="width: 200px; height: 240px">
             </div>
@@ -13,7 +16,10 @@
                 <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 200px; height: 240px">
             </div>
              @endif
-            <!-- flip-card-inner -->
+
+
+
+            <!-- flip-card-back -->
             <div class="flip-card-back">
                 <img src="{{ asset('IMG/Student.png') }}" alt="" style="width: 200px; height: 240px">
             </div>

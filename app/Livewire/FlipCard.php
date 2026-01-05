@@ -8,6 +8,8 @@ class FlipCard extends Component
 {
     public $count = 0;
 
+    public $role = ['Senior','Junior'];
+
     public $buttonStatus = false;
 
     public function toggleStatus() {
