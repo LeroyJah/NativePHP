@@ -7,19 +7,9 @@
 
 
             <!-- flip-card-front -->
-             @if ('test') <!-- can i make it so that it responds to 'Senior' and 'Junior', instead of $count?-->
             <div class="flip-card-front">
-                <img src="{{ asset('IMG/Senior.png') }}" alt="" style="width: 200px; height: 240px">
+                <img src="{{ asset('IMG/'.$role.'.png') }}" alt="" style="width: 200px; height: 240px">
             </div>
-             @elseif(!'test2')
-            <div class="flip-card-front">
-                <img src="{{ asset('IMG/Junior.png') }}" alt="" style="width: 200px; height: 240px">
-            </div>
-            @else
-            <div class="flip-card-back">
-                <img src="{{ asset('IMG/Student.png') }}" alt="Student Card" style="width: 200px; height: 240px">
-            </div>
-             @endif
 
 
 
@@ -33,9 +23,6 @@
         <button class="roleButton" wire:click="changeRole('Student')">Student</button>
         <button class="roleButton" wire:click="changeRole('Junior')">Junior</button>
         <button class="roleButton" wire:click="changeRole('Senior')">Senior</button>
-    </div>
-    <div style="background-color: white; width: 100%;">
-        {{ $role }}
     </div>
     <div style="display: flex; justify-content: center; padding: 10px;">
         <button class="roleButton" wire:click="goHome()">Flip Card Counting</button>

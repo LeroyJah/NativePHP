@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="{{ asset('/css/styles.css') }}">
 </head>
 <body>
-    <div>
+    <div style="display: flex; flex-direction: column; width: 100%; justify-content: center; margin-top: 20px;">
+    <div style="width: fit-content; align-items: center;">
         {{ "hello world" }}
     </div>
     <div>
@@ -16,7 +17,9 @@
         </div>
     </div>
     <livewire:flip-card/>
-    Reaching 100 grants a special prize
+    Reaching 100 grants a special prize!
     <livewire:homeButton/>
+
+    </div>
 </body>
 </html>
