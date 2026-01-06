@@ -39,6 +39,7 @@
 
 .flip-card-back {
     transform: rotateY(180deg);
+    background-color: #FF4D00;
 }
 
 .button {

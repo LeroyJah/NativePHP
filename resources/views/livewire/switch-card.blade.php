@@ -27,5 +27,12 @@
     <div style="display: flex; justify-content: center; padding: 10px;">
         <button class="roleButton" wire:click="goHome()">Flip Card Counting</button>
     </div>
+        <div style="display: flex; justify-content: center; padding: 10px;">
+        <button class="roleButton" wire:click="toggleCardFace()">console.log</button>
+    </div>
+    <div style="background-color: white;">
+        {{ $cardFace1 }}
+        {{ $cardFace2 }}
+    </div>
     {{-- The Master doesn't talk, he acts. --}}
 </div>
