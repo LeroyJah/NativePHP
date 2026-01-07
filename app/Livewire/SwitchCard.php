@@ -6,7 +6,9 @@ use Livewire\Component;
 
 class SwitchCard extends Component
 {
-    public $role = "Placeholder";
+    public $role1 = "Placeholder";
+
+    public $role2 = "";
 
     public $cardFace1 = "front";
 
@@ -15,7 +17,14 @@ class SwitchCard extends Component
     public $toggleSwitch = false;
 
     public function changeRole($role){
-        $this->role = $role;
+        $this->role2 = $role;
+        $this->toggleCardFace();
+        $this->roleMemory($role);
+    }
+
+    public function roleMemory($currentRole){
+        $this->role1 = $this->role2;
+        $this->role2 = $currentRole;
     }
 
     public function toggleCardFace(){
@@ -31,7 +40,7 @@ class SwitchCard extends Component
         }   
     }
 
-    public function goHome()
+    public function goToGame()
     {
         return redirect('home');
     }
