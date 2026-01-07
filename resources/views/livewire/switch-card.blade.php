@@ -1,8 +1,11 @@
 <div>
+    <div style="display: flex; justify-content: center; padding: 10px;">
+        <button class="goToGameButton" wire:click="goHome()">Flip Card Counting Game</button>
+    </div>
     <!-- flip-card -->
     <div class="flip-card" wire:click="">
         <!-- flip-card-inner -->
-        <div class="flip-card-inner">
+        <div class="{{ $toggleSwitch ? 'flip-card-inner' : 'flip-card-inner-click' }}">
 
 
 
@@ -24,15 +27,12 @@
         <button class="roleButton" wire:click="changeRole('Junior')">Junior</button>
         <button class="roleButton" wire:click="changeRole('Senior')">Senior</button>
     </div>
-    <div style="display: flex; justify-content: center; padding: 10px;">
-        <button class="roleButton" wire:click="goHome()">Flip Card Counting</button>
-    </div>
         <div style="display: flex; justify-content: center; padding: 10px;">
-        <button class="roleButton" wire:click="toggleCardFace()">console.log</button>
+        <button class="roleButton" wire:click="toggleCardFace()">Flip Card</button>
     </div>
-    <div style="background-color: white;">
-        {{ $cardFace1 }}
-        {{ $cardFace2 }}
+    <div style="background-color: white; display: flex; justify-content: space-around;">
+        <div>{{ $cardFace1 }}</div>
+        <div>{{ $cardFace2 }}</div> 
     </div>
     {{-- The Master doesn't talk, he acts. --}}
 </div>

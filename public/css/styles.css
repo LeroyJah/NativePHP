@@ -39,7 +39,6 @@
 
 .flip-card-back {
     transform: rotateY(180deg);
-    background-color: #FF4D00;
 }
 
 .button {
@@ -82,4 +81,11 @@ input {
 
 .roleButton:focus {
     border: 2px solid red;
+}
+
+.goToGameButton{
+    background-color: white;
+    padding: 2px;
+    border-radius: 8px;
+    border: 3px solid orange;
 }
