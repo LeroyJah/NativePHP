@@ -17,8 +17,8 @@ class SwitchCard extends Component
     public $toggleSwitch = false;
 
     public function changeRole($role){
-        $this->role2 = $role;
         $this->toggleCardFace();
+        $this->role2 = $role;
         $this->roleMemory($role);
     }
 

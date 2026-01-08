@@ -289,5 +289,10 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+        <!-- Bottom Nav Bar -->
+        <native:bottom-nav>
+            <native:bottom-nav-item id="home" icon="home" label="Home" url="/"/>
+            <native:bottom-nav-item id="qr" icon="qr" label="Scanner" url="/qr"/>
+        </native:bottom-nav>
     </body>
 </html>

@@ -1,5 +1,5 @@
 <div>
-    <div style="display: flex; justify-content: center; padding: 10px;">
+    <div style="display: flex; justify-content: center; padding: 10px 0;">
         <button class="goToGameButton" wire:click="goToGame()">Flip Card Counting Game</button>
     </div>
     <!-- flip-card -->
@@ -22,17 +22,23 @@
             </div>
         </div>
     </div>
-    <div style="display: flex; justify-content: space-between; margin: 0 0 10px;">
+    <div style="display: flex; justify-content: space-between; margin: 0 0 10px; max-width: 200px;">
         <button class="roleButton" wire:click="changeRole('Student')">Student</button>
         <button class="roleButton" wire:click="changeRole('Junior')">Junior</button>
         <button class="roleButton" wire:click="changeRole('Senior')">Senior</button>
     </div>
-        <div style="display: flex; justify-content: center; padding: 10px;">
+    <!-- <div style="display: flex; justify-content: center; padding: 10px;">
         <button class="roleButton" wire:click="toggleCardFace()">Flip Card</button>
-    </div>
-    <div style="background-color: white; display: flex; justify-content: space-around;">
-        <div>{{ $cardFace2 }}</div> 
-        <div>{{ $cardFace1 }}</div>
+    </div> -->
+    <div style="background-color: white; display: flex; justify-content: space-around; max-width: 200px; margin-bottom:10px;">
+        <div>
+            <div>{{ $cardFace2 }}</div> 
+            <div>{{ $cardFace1 }}</div>
+        </div>
+        <div>
+            <div>{{ $role1 }}</div>
+            <div>{{ $role2 }}</div>
+        </div>
     </div>
     {{-- The Master doesn't talk, he acts. --}}
 </div>
