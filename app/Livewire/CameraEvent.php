@@ -4,13 +4,15 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Native\Mobile\Facades\Camera;
+use Native\Mobile\Facades\Scanner;
 
 
 class CameraEvent extends Component
 {
     public function camera()
     {
-        Camera::getPhoto();
+        Scanner::scan();
+        // Camera::getPhoto();
     }
 
     public function render()

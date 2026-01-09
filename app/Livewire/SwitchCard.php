@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Native\Mobile\Facades\Haptics;
 
 class SwitchCard extends Component
 {
@@ -17,6 +18,7 @@ class SwitchCard extends Component
     public $toggleSwitch = false;
 
     public function changeRole($role){
+        Haptics::vibrate();
         $this->toggleCardFace();
         $this->role2 = $role;
         $this->roleMemory($role);
