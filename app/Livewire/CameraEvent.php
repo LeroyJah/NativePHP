@@ -11,8 +11,9 @@ class CameraEvent extends Component
 {
     public function camera()
     {
+        Camera::getPhoto();
+        sleep(3);
         Scanner::scan();
-        // Camera::getPhoto();
     }
 
     public function render()
