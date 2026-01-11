@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Native\Mobile\Facades\Dialog;
 
 class FlipCard extends Component
 {
@@ -23,6 +24,9 @@ class FlipCard extends Component
     public function addition()
     {
         $this->count++;
+        if($this->count === 9 || $this->count === 19){
+            Dialog::toast('Senior level!');
+        }
     }
 
     public function render()

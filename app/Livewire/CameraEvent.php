@@ -5,6 +5,8 @@ namespace App\Livewire;
 use Livewire\Component;
 use Native\Mobile\Facades\Camera;
 use Native\Mobile\Facades\Scanner;
+use Native\Mobile\Events\Scanner\CodeScanned;
+use Native\Mobile\Facades\Dialog;
 
 
 class CameraEvent extends Component
@@ -12,8 +14,12 @@ class CameraEvent extends Component
     public function camera()
     {
         Camera::getPhoto();
-        sleep(3);
-        Scanner::scan();
+        Scanner::scan()->prompt('Scan your Book');
+    }
+
+    #[OnNative(CodeScanned::class)]
+    public function handleScan($data, $format, $id = null){
+        Dialog::toast("Scanned: {$data}");
     }
 
     public function render()

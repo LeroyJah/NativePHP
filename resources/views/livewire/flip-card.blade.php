@@ -7,7 +7,7 @@
 
 
             <!-- flip-card-front -->
-             @if ($count === 9 || $count === 10 || $count === 19 || $count === 20) <!-- can i make it so that it responds to 'Senior' and 'Junior', instead of $count?-->
+             @if ($count === 9 || $count === 10 || $count === 19 || $count === 20)
             <div class="flip-card-front">
                 <img src="{{ asset('IMG/Senior.png') }}" alt="" style="width: 200px; height: 240px">
             </div>
