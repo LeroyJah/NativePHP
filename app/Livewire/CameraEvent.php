@@ -3,17 +3,17 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use Native\Mobile\Facades\Camera;
+// use Native\Mobile\Facades\Camera;
 use Native\Mobile\Facades\Scanner;
 use Native\Mobile\Events\Scanner\CodeScanned;
 use Native\Mobile\Facades\Dialog;
+use Native\Mobile\Attributes\OnNative;
 
 
 class CameraEvent extends Component
 {
     public function camera()
     {
-        Camera::getPhoto();
         Scanner::scan()->prompt('Scan your Book');
     }
 
