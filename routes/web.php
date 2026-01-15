@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ScanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,6 +11,4 @@ Route::get('/home', function () {
     return view('home');
 });
 
-Route::get('/scan', function () {
-    return view('scanner');
-});
+Route::get('/scan', [ScanController::class,'open']);
