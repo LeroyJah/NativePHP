@@ -17,7 +17,6 @@
             </div>
         </div>
         <div style="display: flex; justify-content: center;">
-            <livewire:camera-event/>
         </div>
     </div>
 </body>

@@ -11,4 +11,4 @@ Route::get('/home', function () {
     return view('home');
 });
 
-Route::get('/scan', [ScanController::class,'open']);
+Route::get('/scanner', [ScanController::class,'open']);

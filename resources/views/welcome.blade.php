@@ -60,8 +60,6 @@
                     JavaScript Alert
                 </button>
             </div>
-            <!-- activate camera API -->
-            <livewire:camera-event/>
         </div>
          <!-- flip-card -->
         <livewire:switch-card/>
@@ -292,7 +290,7 @@
         <!-- Bottom Nav Bar -->
         <native:bottom-nav>
             <native:bottom-nav-item id="home" icon="home" label="Home" url="/"/>
-            <native:bottom-nav-item id="qr" icon="qr" label="Scanner" url="/scan"/>
+            <native:bottom-nav-item id="qr" icon="qr" label="Scanner" url="/scanner"/>
         </native:bottom-nav>
     </body>
 </html>
