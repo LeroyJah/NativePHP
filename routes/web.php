@@ -7,8 +7,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/home', function () {
-    return view('home');
+Route::get('/scannerView', function () {
+    return view('scanner');
 });
 
-Route::get('/scanner', [ScanController::class,'open']);
+Route::get('/scannerButton', [ScanController::class,'open']);

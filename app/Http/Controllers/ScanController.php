@@ -8,7 +8,7 @@ use Native\Mobile\Facades\Scanner;
 class ScanController extends Controller
 {
     public function open(){
-        Scanner::scan()->prompt('Scan your Book');
-        return redirect('/');
+        Scanner::make()->prompt('Scan your Book');
+        return redirect('/scannerView');
     }
 }

@@ -21,6 +21,6 @@ class ReadBarCodeResult
      */
     public function handle(BarCodeScanned $event): void
     {
-        //
+
     }
 }

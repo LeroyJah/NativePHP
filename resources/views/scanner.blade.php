@@ -17,6 +17,7 @@
             </div>
         </div>
         <div style="display: flex; justify-content: center;">
+            <livewire:display-scan-results/>
         </div>
     </div>
 </body>
