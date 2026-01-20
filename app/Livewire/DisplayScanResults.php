@@ -7,7 +7,7 @@ use Native\Mobile\Facades\Scanner;
 use Native\Mobile\Events\Scanner\CodeScanned; //Event fired
 use Native\Mobile\Facades\Dialog; //Toast message on Android
 use Native\Mobile\Attributes\OnNative; //NativePHP Listener
-use Livewire\Attributes\On;
+// use Livewire\Attributes\On;
 
 class DisplayScanResults extends Component
 {
@@ -18,14 +18,14 @@ class DisplayScanResults extends Component
         ->prompt('LiveWire')
         ->formats(['all'])
         ->continuous(false);
-        $this->dispatch('Banana');
         sleep(3);
-        Scanner::scan();
+        Scanner::scan()
+        ->formats(['all']);
     }
 
-    #[OnNative('Banana')]
-    public function print(){
-        $this->data = 'Pear';
+    #[OnNative(CodeScanned::class)]
+    public function handleScan($data, $format, $id){
+        $this->data = $data;
     }
 
     // #[On(BarCodeScanned ::class)]

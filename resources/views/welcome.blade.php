@@ -51,7 +51,10 @@
             @endif
         </header>
         <div style="display: flex; justify-content: space-between; flex-direction: column; color: white; width: 100%;">
-            <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
+            <!-- <div style="height:30px; background-color:red; text-align: center; border-radius: 2px; margin-top: 20px;">
+                {{ '{ Master Jah }' }}
+            </div> -->
+            <div class="bg-orange-400 mt-5">
                 {{ '{ Master Jah }' }}
             </div>
             <!-- javascript alert() method -->
@@ -290,7 +293,7 @@
         <!-- Bottom Nav Bar -->
         <native:bottom-nav>
             <native:bottom-nav-item id="home" icon="home" label="Home" url="/"/>
-            <native:bottom-nav-item id="qr" icon="qr" label="Scanner" url="/scannerButton"/>
+            <native:bottom-nav-item id="qr" icon="qr" label="Scanner" url="/scannerView"/>
         </native:bottom-nav>
     </body>
 </html>

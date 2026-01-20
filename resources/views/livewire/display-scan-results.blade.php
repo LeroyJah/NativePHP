@@ -8,7 +8,7 @@
         {{ $data }}
     </div>
     @else
-    <div>
+    <div class="border-2 border-double bg-green-400">
         Nothing to see here
     </div>
     @endif
