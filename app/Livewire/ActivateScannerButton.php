@@ -10,7 +10,7 @@ use Native\Mobile\Attributes\OnNative; //NativePHP Listener
 
 class ActivateScannerButton extends Component
 {
-    public $data;
+    public $datas = [];
 
     public function scan(){
         Scanner::scan()
@@ -18,8 +18,8 @@ class ActivateScannerButton extends Component
     }
 
     #[OnNative(CodeScanned::class)]
-    public function handleScan($data, $format, $id){
-        $this->data = $data;
+    public function handleScan($data, $format, $id = null){
+        array_push($this->datas, $data);
     }
 
     public function render()
