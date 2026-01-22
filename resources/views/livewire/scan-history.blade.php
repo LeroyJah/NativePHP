@@ -13,7 +13,7 @@
                 <td class="text-center">Think and grow Rich</td>
                 <td class="text-center">Napoleon Hill</td>
                 <td>
-                    <img src="{{ asset('IMG\ThinkGrowRich.JPG') }}" alt="">
+                    <img src="{{ asset('IMG\ThinkGrowRichFront.JPG') }}" alt="">
                 </td>
             </tr>
         </tbody>

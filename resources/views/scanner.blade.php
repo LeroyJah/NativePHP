@@ -13,14 +13,12 @@
         @endif
     <link rel="stylesheet" href="{{ asset('/css/styles.css') }}">
 </head>
-<body>
+<body class="h-screen">
     <div class="nativephp-safe-area">
         <div class="fixed top-0 left-0 w-full bg-purple-200 text-center">
             Silent Bookclub
         </div>
     </div>
-        <div class="">
-            <livewire:activate-scanner-button/>
-        </div>
+    <livewire:activate-scanner-button/>
 </body>
 </html>

@@ -13,7 +13,7 @@ class ActivateScannerButton extends Component
     public $datas = [];
 
     public function scan(){
-        Scanner::scan()
+        Scanner::scan()->prompt('Scan Your Book')
         ->formats(['all']);
     }
 

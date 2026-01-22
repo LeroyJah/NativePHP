@@ -57,7 +57,7 @@
             <div class="bg-purple-300 mt-5 rounded text-center">
                 {{ 'Silent Bookclub' }}
             </div>
-            <div class="text-center m-2">
+            <div class="text-center text-purple-200 m-2">
                 Welcome. Click the button below to start scanning your favorite books.
             </div>
         </div>
