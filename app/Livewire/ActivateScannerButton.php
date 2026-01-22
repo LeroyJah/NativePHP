@@ -7,10 +7,13 @@ use Native\Mobile\Facades\Scanner;
 use Native\Mobile\Events\Scanner\CodeScanned; //Event fired
 use Native\Mobile\Facades\Dialog; //Toast message on Android
 use Native\Mobile\Attributes\OnNative; //NativePHP Listener
+use Illuminate\Support\Facades\Http;
 
 class ActivateScannerButton extends Component
 {
     public $datas = [];
+
+    public $titles = [];
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
@@ -20,6 +23,16 @@ class ActivateScannerButton extends Component
     #[OnNative(CodeScanned::class)]
     public function handleScan($data, $format, $id = null){
         array_push($this->datas, $data);
+    }
+
+    public function fetch(){
+        foreach($this->datas as $data)
+        $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$data.'&jscmd=details&format=json');
+
+        $responseObject = $response->json();
+
+        $title = $responseObject['ISBN:'.$data]['details']['title'];
+        dd($title);
     }
 
     public function render()
