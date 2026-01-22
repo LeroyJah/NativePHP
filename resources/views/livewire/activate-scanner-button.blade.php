@@ -27,7 +27,7 @@
     </div>
     <div class="flex h-1/10 justify-between p-2">
         <button class="border-2 border-purple-200 h-fit rounded px-1" wire:click="fetch" wire:loading.class="bg-purple-200 h-fit rounded px-1">Get results</button>
-        <!-- <button class="border-2 border-green-200 h-fit rounded px-1" wire:click="fetch" wire:loading.class="bg-green-200 h-fit rounded px-1">dd()</button> -->
+        <button class="border-2 border-green-200 h-fit rounded px-1" wire:click="fetch" wire:loading.class="bg-green-200 h-fit rounded px-1">dd()</button>
     </div>
     <div class="h-1/10">
 

@@ -13,7 +13,7 @@ class ActivateScannerButton extends Component
 {
     public $datas = [];
 
-    public $titles = [];
+    // public $titles = [];
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
@@ -22,7 +22,8 @@ class ActivateScannerButton extends Component
 
     #[OnNative(CodeScanned::class)]
     public function handleScan($data, $format, $id = null){
-        array_push($this->datas, $data);
+        $this->datas['isbn'] = $data; 
+        // array_push($this->datas, $data);
     }
 
     public function fetch(){
@@ -32,7 +33,12 @@ class ActivateScannerButton extends Component
         $responseObject = $response->json();
 
         $title = $responseObject['ISBN:'.$data]['details']['title'];
-        dd($title);
+
+        $this->datas['title'] = $title;
+
+        // array_push($this->datas['title'], $title);
+
+        dd($this->datas);
     }
 
     public function render()
