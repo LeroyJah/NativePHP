@@ -9,9 +9,9 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($datas as $data)
+            @foreach($barcodes as $barcode)
             <tr>
-                <td class="border-2 border-gray-200 text-center">{{ $datas['isbn'] }}</td>
+                <td class="border-2 border-gray-200 text-center">{{ $barcode }}</td>
                 <td class="border-2 border-gray-200"></td> 
                 <td class="border-2 border-gray-200"></td>
                 <td class="border-2 border-gray-200"></td>

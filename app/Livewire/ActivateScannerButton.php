@@ -11,9 +11,12 @@ use Illuminate\Support\Facades\Http;
 
 class ActivateScannerButton extends Component
 {
+
+    public $books= []; //the finished product
+
     public $datas = [];
 
-    public $barcode; //the delay could just be another variable, that is selected once filled properly
+    public $barcodes = []; //the delay could just be another variable, that is selected once filled properly
 
     // public $delay = false;
 
@@ -23,32 +26,32 @@ class ActivateScannerButton extends Component
     }
 
     public function dump(){
-        dd($this->datas);
+        dd($this->books);
     }
 
     #[OnNative(CodeScanned::class)]
     public function handleScan($data, $format, $id = null){
-        $this->datas['isbn'] = $data; 
-        // array_push($this->datas, $data);
+        $this->barcodes[$data] = $data; 
     }
 
     public function fetch(){
-        foreach($this->datas as $data)
-        $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$data.'&jscmd=details&format=json');
+        foreach($this->barcodes as $barcode){
+            $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$barcode.'&jscmd=details&format=json');
 
-        $responseObject = $response->json();
+            $responseObject = $response->json();
 
-        $title = $responseObject['ISBN:'.$data]['details']['title'];
+            $title = $responseObject['ISBN:'.$barcode]['details']['title'];
 
-        $name = $responseObject['ISBN:'.$data]['details']['authors'][0]['name'];
+            $name = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
-        $this->datas['title'] = $title;
+            $this->datas['isbn'] = $barcode;
 
-        $this->datas['author'] = $name;
+            $this->datas['title'] = $title;
 
-        // $this->delay = true;
+            $this->datas['author'] = $name;
 
-        // array_push($this->datas['title'], $title);
+            $this->books[$barcode] = $this->datas;
+        }
     }
 
     public function render()
