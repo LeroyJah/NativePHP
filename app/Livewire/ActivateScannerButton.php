@@ -50,6 +50,8 @@ class ActivateScannerButton extends Component
 
             $this->datas['author'] = $name;
 
+            // array_push($this->books,$this->datas); //for 0-9 array key's instead
+
             $this->books[$barcode] = $this->datas;
         }
     }

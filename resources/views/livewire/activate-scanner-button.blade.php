@@ -12,8 +12,16 @@
             @foreach($barcodes as $barcode)
             <tr>
                 <td class="border-2 border-gray-200 text-center">{{ $barcode }}</td>
-                <td class="border-2 border-gray-200"></td> 
-                <td class="border-2 border-gray-200"></td>
+                <td class="border-2 border-gray-200">
+                    @if(isset($books[$barcode]))
+                        {{ $books[$barcode]['title'] }}
+                    @endif
+                </td> 
+                <td class="border-2 border-gray-200">
+                    @if(isset($books[$barcode]))
+                        {{ $books[$barcode]['author'] }}
+                    @endif
+                </td>
                 <td class="border-2 border-gray-200"></td>
             </tr>
             @endforeach
