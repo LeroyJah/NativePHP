@@ -13,11 +13,17 @@ class ActivateScannerButton extends Component
 {
     public $datas = [];
 
-    // public $titles = [];
+    public $barcode; //the delay could just be another variable, that is selected once filled properly
+
+    // public $delay = false;
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
         ->formats(['all']);
+    }
+
+    public function dump(){
+        dd($this->datas);
     }
 
     #[OnNative(CodeScanned::class)]
@@ -34,11 +40,15 @@ class ActivateScannerButton extends Component
 
         $title = $responseObject['ISBN:'.$data]['details']['title'];
 
+        $name = $responseObject['ISBN:'.$data]['details']['authors'][0]['name'];
+
         $this->datas['title'] = $title;
 
-        // array_push($this->datas['title'], $title);
+        $this->datas['author'] = $name;
 
-        dd($this->datas);
+        // $this->delay = true;
+
+        // array_push($this->datas['title'], $title);
     }
 
     public function render()
