@@ -22,7 +22,11 @@
                         {{ $books[$barcode]['author'] }}
                     @endif
                 </td>
-                <td class="border-2 border-gray-200"></td>
+                <td class="border-2 border-gray-200">
+                    @if(isset($books[$barcode]))
+                        {{ $books[$barcode]['img'] }}
+                    @endif
+                </td>
             </tr>
             @endforeach
         </tbody>
