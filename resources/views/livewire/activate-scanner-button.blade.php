@@ -24,7 +24,7 @@
                 </td>
                 <td class="border-2 border-gray-200">
                     @if(isset($books[$barcode]))
-                        {{ $books[$barcode]['img'] }}
+                    <img class="mx-auto" src="{{ $books[$barcode]['img'] }}" alt="Couldn't load image">
                     @endif
                 </td>
             </tr>

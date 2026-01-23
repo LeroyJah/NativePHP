@@ -38,23 +38,37 @@ class ActivateScannerButton extends Component
         foreach($this->barcodes as $barcode){
             $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$barcode.'&jscmd=details&format=json');
 
-            $responseObject = $response->json();
+            if($response->json()){
 
-            $title = $responseObject['ISBN:'.$barcode]['details']['title'];
+                $responseObject = $response->json();
 
-            $name = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
+                $title = $responseObject['ISBN:'.$barcode]['details']['title'];
 
-            $img = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                $name = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
-            $this->datas['isbn'] = $barcode;
+                $img = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
 
-            $this->datas['title'] = $title;
+                $this->datas['isbn'] = $barcode;
 
-            $this->datas['author'] = $name;
+                $this->datas['title'] = $title;
 
-            $this->datas['img'] = $img;
+                $this->datas['author'] = $name;
 
-            $this->books[$barcode] = $this->datas;
+                $this->datas['img'] = $img;
+
+                $this->books[$barcode] = $this->datas;
+
+            }else{
+                $this->datas['isbn'] = $barcode;
+
+                $this->datas['title'] = '-';
+
+                $this->datas['author'] = '-';
+
+                $this->datas['img'] = '-';
+
+                $this->books[$barcode] = $this->datas;
+            }
 
             // array_push($this->books,$this->datas); //for 0-9 array key's instead
         }
