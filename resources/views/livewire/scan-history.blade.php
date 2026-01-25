@@ -1,15 +1,17 @@
 <div class="w-full">
-    <div class="grid grid-cols-5 border-2 bg-white">
-        <div class="border-2 border-purple-200">Barcode</div>
-        <div class="border-2 border-purple-200">Title</div>
-        <div class="border-2 border-purple-200">Autor</div>
-        <div class="border-2 border-purple-200 col-span-2">Cover</div>
+    <div class="grid grid-cols-9 border-2 bg-white">
+        <div class="border-2 border-purple-200 text-center col-span-2">Barcode</div>
+        <div class="border-2 border-purple-200 text-center col-span-2">Title</div>
+        <div class="border-2 border-purple-200 text-center col-span-2">Author</div>
+        <div class="border-2 border-purple-200 col-span-2  text-center col-span-3">Cover</div>
     </div>
-    <div class="grid grid-cols-5 border-2 bg-white">
-        <div class="border-2 border-gray-200 overflow-hidden">9781634502535</div>
-        <div class="border-2 border-gray-200 text-center">Think and grow Rich</div>
-        <div class="border-2 border-gray-200 text-center">Napoleon Hill</div>
-        <div class="border-2 border-gray-200 col-span-2">
+    <div class="grid grid-cols-9 border-2 bg-white">
+        <div class="border-2 border-gray-200 col-span-2 text-center break-words">
+                9781634502535
+        </div>
+        <div class="border-2 border-gray-200 text-center col-span-2">Think and grow Rich</div>
+        <div class="border-2 border-gray-200 text-center col-span-2">Napoleon Hill</div>
+        <div class="border-2 border-gray-200 col-span-3">
             <!-- card-container -->
             <div class="group hover:cursor-pointer" wire:click="buttonIsClicked"> 
                 <!-- inner-card -->
