@@ -16,13 +16,11 @@ class ActivateScannerButton extends Component
 
     public $datas = [];
 
-    public $barcodes = []; //the delay could just be another variable, that is selected once filled properly
-
-    // public $delay = false;
+    public $barcodes = ['9781628737943']; 
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
-        ->formats(['all']);
+        ->formats(['ean13']);
     }
 
     public function dump(){
@@ -36,6 +34,10 @@ class ActivateScannerButton extends Component
 
     public function fetch(){
         foreach($this->barcodes as $barcode){
+            // $response = Http::get('https://images.isbndb.com/covers/'.$barcode.'.jpg'); for finding cover images
+
+            // $response = Http::get('http://www.directtextbook.com/isbn/'.$barcode.); another endpoint however page needs to be scraped, no api available
+
             $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$barcode.'&jscmd=details&format=json');
 
             if($response->json()){
