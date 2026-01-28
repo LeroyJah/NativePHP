@@ -9,6 +9,8 @@ use Native\Mobile\Facades\Dialog; //Toast message on Android
 use Native\Mobile\Attributes\OnNative; //NativePHP Listener
 use Illuminate\Support\Facades\Http;
 
+use voku\helper\HtmlDomParser;
+
 class ActivateScannerButton extends Component
 {
 
@@ -34,6 +36,8 @@ class ActivateScannerButton extends Component
 
     public function fetch(){
         foreach($this->barcodes as $barcode){
+
+            
             // $response = Http::get('https://images.isbndb.com/covers/'.$barcode.'.jpg'); for finding cover images
 
             // $response = Http::get('http://www.directtextbook.com/isbn/'.$barcode.); another endpoint however page needs to be scraped, no api available
@@ -74,6 +78,16 @@ class ActivateScannerButton extends Component
 
             // array_push($this->books,$this->datas); //for 0-9 array key's instead
         }
+    }
+
+    public function scrape(){
+        $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/9782253125952');
+
+        dd($html->plaintext);
+
+        // foreach ($html->find('p') as $e) {
+        // dd($e->outertext)
+        // }
     }
 
     public function render()
