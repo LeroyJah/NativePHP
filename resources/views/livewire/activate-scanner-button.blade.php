@@ -32,6 +32,16 @@
         </tbody>
     </table>
     </div>
+        @if(isset($scraps))
+    <div class="border-2 border-gray-200">
+        @foreach($scraps as $scrap)
+            {{ $scrap }}
+        @endforeach
+    </div>
+        @endif
+    <div>
+        <button>Check Connection</button>
+    </div>
     <div class="flex w-full rounded mt-2 text-white bg-purple-600 h-1/10" wire:click="scan()">
         <div class="m-auto">
             Scan Barcode

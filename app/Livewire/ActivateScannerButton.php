@@ -18,7 +18,9 @@ class ActivateScannerButton extends Component
 
     public $datas = [];
 
-    public $barcodes = ['9781628737943']; 
+    public $barcodes = ['9780593719435']; 
+
+    public $scraps = [];
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
@@ -81,13 +83,17 @@ class ActivateScannerButton extends Component
     }
 
     public function scrape(){
-        $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/9782253125952');
+        foreach($this->barcodes as $barcode){
+            $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
 
-        dd($html->plaintext);
+            foreach ($html->find('p') as $e) {
+                $this->scraps[] = explode(" ", strip_tags($e->innertext.'<br>'), 2);
+            // arraypush($this->scraps, $e->innertext.'<br>');
+            // $this->scraps = [$e->innertext.'<br>'];
+            }
 
-        // foreach ($html->find('p') as $e) {
-        // dd($e->outertext)
-        // }
+            dd($this->scraps);
+        }
     }
 
     public function render()
