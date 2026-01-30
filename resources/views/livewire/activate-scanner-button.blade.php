@@ -32,13 +32,6 @@
         </tbody>
     </table>
     </div>
-        @if(isset($scraps))
-    <div class="border-2 border-gray-200">
-        @foreach($scraps as $scrap)
-            {{ $scrap }}
-        @endforeach
-    </div>
-        @endif
     <div>
         <button>Check Connection</button>
     </div>

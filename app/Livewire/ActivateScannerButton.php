@@ -18,7 +18,7 @@ class ActivateScannerButton extends Component
 
     public $datas = [];
 
-    public $barcodes = ['9780593719435']; 
+    public $barcodes = ['9781847673329']; 
 
     public $scraps = [];
 
@@ -50,19 +50,13 @@ class ActivateScannerButton extends Component
 
                 $responseObject = $response->json();
 
-                $title = $responseObject['ISBN:'.$barcode]['details']['title'];
-
-                $name = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
-
-                $img = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
-
                 $this->datas['isbn'] = $barcode;
 
-                $this->datas['title'] = $title;
+                $this->datas['title'] = $responseObject['ISBN:'.$barcode]['details']['title'];
 
-                $this->datas['author'] = $name;
+                $this->datas['author'] = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
-                $this->datas['img'] = $img;
+                $this->datas['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
 
                 $this->books[$barcode] = $this->datas;
 
@@ -87,12 +81,21 @@ class ActivateScannerButton extends Component
             $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
 
             foreach ($html->find('p') as $e) {
-                $this->scraps[] = explode(" ", strip_tags($e->innertext.'<br>'), 2);
-            // arraypush($this->scraps, $e->innertext.'<br>');
-            // $this->scraps = [$e->innertext.'<br>'];
+                $strip = explode(" ", strip_tags($e->innertext.'<br>'), 2);
+                if(isset($strip[1])){
+                    $this->scraps[$strip[0]] = $strip[1];
+                }
             }
 
-            dd($this->scraps);
+            $this->books['isbn'] = $barcode;
+
+            $this->books['title'] = '-';
+
+            $this->books['author'] = $this->scraps['Author:'];
+
+            $this->books['img'] = '-';
+
+            dd($this->books);
         }
     }
 
