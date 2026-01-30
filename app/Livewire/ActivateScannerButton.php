@@ -18,9 +18,11 @@ class ActivateScannerButton extends Component
 
     public $datas = [];
 
-    public $barcodes = ['9781847673329']; 
+    public $barcodes = []; 
 
     public $scraps = [];
+
+    public $images = [];
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
@@ -80,6 +82,14 @@ class ActivateScannerButton extends Component
         foreach($this->barcodes as $barcode){
             $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
 
+            foreach($html->find('h1') as $e){
+               $this->books['title'] = $e->innertext;
+            }
+
+            foreach($html->find('img') as $e){
+                $this->images[] = $e->src;
+            }
+
             foreach ($html->find('p') as $e) {
                 $strip = explode(" ", strip_tags($e->innertext.'<br>'), 2);
                 if(isset($strip[1])){
@@ -89,11 +99,9 @@ class ActivateScannerButton extends Component
 
             $this->books['isbn'] = $barcode;
 
-            $this->books['title'] = '-';
-
             $this->books['author'] = $this->scraps['Author:'];
 
-            $this->books['img'] = '-';
+            $this->books['img'] = $this->images[0];
 
             dd($this->books);
         }
