@@ -32,8 +32,8 @@
         </tbody>
     </table>
     </div>
-    <div>
-        <button>Check Connection</button>
+    <div class="flex justify-center">
+        <button class="bg-red-300 px-1 rounded text-white" wire:click="">Check Connection</button>
     </div>
     <div class="flex w-full rounded mt-2 text-white bg-purple-600 h-1/10" wire:click="scan()">
         <div class="m-auto">
