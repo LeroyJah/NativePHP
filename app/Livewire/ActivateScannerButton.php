@@ -58,7 +58,9 @@ class ActivateScannerButton extends Component
 
                 $this->datas['author'] = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
-                $this->datas['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                if($responseObject['ISBN:'.$barcode]['thumbnail_url']){
+                    $this->datas['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                }
 
                 $this->books[$barcode] = $this->datas;
 
@@ -99,7 +101,9 @@ class ActivateScannerButton extends Component
 
             $this->books['isbn'] = $barcode;
 
-            $this->books['author'] = $this->scraps['Author:'];
+            if(isset($this->scraps['Author:'])){
+                $this->books['author'] = $this->scraps['Author:'];
+            }
 
             $this->books['img'] = $this->images[0];
 
