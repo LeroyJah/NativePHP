@@ -11,19 +11,19 @@
         <tbody>
             @foreach($barcodes as $barcode)
             <tr>
-                <td class="border-2 border-gray-200 text-center">{{ $barcode }}</td>
-                <td class="border-2 border-gray-200">
+                <td class="border-2 border-gray-200 text-center px-1">{{ $barcode }}</td>
+                <td class="border-2 border-gray-200 px-1">
                     @if(isset($books[$barcode]))
                         {{ $books[$barcode]['title'] }}
                     @endif
                 </td> 
-                <td class="border-2 border-gray-200">
+                <td class="border-2 border-gray-200 px-1">
                     @if(isset($books[$barcode]))
                         {{ $books[$barcode]['author'] }}
                     @endif
                 </td>
-                <td class="border-2 border-gray-200">
-                    @if(isset($books[$barcode]))
+                <td class="border-2 border-gray-200 px-1">
+                    @if(isset($books[$barcode]['img']))
                     <img class="mx-auto" src="{{ $books[$barcode]['img'] }}" alt="Couldn't load image">
                     @endif
                 </td>

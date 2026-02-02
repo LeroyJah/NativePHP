@@ -16,13 +16,11 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $datas = [];
-
     public $barcodes = []; 
 
-    public $scraps = [];
+    public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
-    public $images = [];
+    public $images = []; //scraped all <img> on the page and placed into an array
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
@@ -48,32 +46,31 @@ class ActivateScannerButton extends Component
 
             $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$barcode.'&jscmd=details&format=json');
 
+            //since a false response is also status code 200, this is used instead
             if($response->json()){
 
                 $responseObject = $response->json();
 
-                $this->datas['isbn'] = $barcode;
+                $this->books[$barcode]['isbn'] = $barcode;
 
-                $this->datas['title'] = $responseObject['ISBN:'.$barcode]['details']['title'];
+                $this->books[$barcode]['title'] = $responseObject['ISBN:'.$barcode]['details']['title'];
 
-                $this->datas['author'] = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
+                $this->books[$barcode]['author'] = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
-                if($responseObject['ISBN:'.$barcode]['thumbnail_url']){
-                    $this->datas['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                if(isset($responseObject['ISBN:'.$barcode]['thumbnail_url'])){
+                    $this->books[$barcode]['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                }else{
+                    $this->books[$barcode]['img'] = '-';
                 }
 
-                $this->books[$barcode] = $this->datas;
-
             }else{
-                $this->datas['isbn'] = $barcode;
+                $this->books[$barcode]['isbn'] = $barcode;
 
-                $this->datas['title'] = '-';
+                $this->books[$barcode]['title'] = '-';
 
-                $this->datas['author'] = '-';
+                $this->books[$barcode]['author'] = '-';
 
-                $this->datas['img'] = '-';
-
-                $this->books[$barcode] = $this->datas;
+                $this->books[$barcode]['img'] = '-';
             }
 
             // array_push($this->books,$this->datas); //for 0-9 array key's instead
@@ -84,12 +81,14 @@ class ActivateScannerButton extends Component
         foreach($this->barcodes as $barcode){
             $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
 
+            $this->books[$barcode]['isbn'] = $barcode;
+
             foreach($html->find('h1') as $e){
-               $this->books['title'] = $e->innertext;
+               $this->books[$barcode]['title'] = $e->innertext;
             }
 
             foreach($html->find('img') as $e){
-                $this->images[] = $e->src;
+                $this->images[$barcode][] = $e->src;
             }
 
             foreach ($html->find('p') as $e) {
@@ -99,15 +98,13 @@ class ActivateScannerButton extends Component
                 }
             }
 
-            $this->books['isbn'] = $barcode;
-
             if(isset($this->scraps['Author:'])){
-                $this->books['author'] = $this->scraps['Author:'];
+                $this->books[$barcode]['author'] = $this->scraps['Author:'];
+            }elseif(isset($this->scraps['Authors:'])){
+                $this->books[$barcode]['author'] = $this->scraps['Authors:'];
             }
 
-            $this->books['img'] = $this->images[0];
-
-            dd($this->books);
+            $this->books[$barcode]['img'] = $this->images[$barcode][0];
         }
     }
 
