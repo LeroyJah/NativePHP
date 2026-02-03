@@ -16,7 +16,7 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $barcodes = []; 
+    public $barcodes = ['978075355517']; 
 
     public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
@@ -37,7 +37,8 @@ class ActivateScannerButton extends Component
     }
 
     public function fetch(){
-        foreach($this->barcodes as $barcode){
+        try{
+            foreach($this->barcodes as $barcode){
 
             
             // $response = Http::get('https://images.isbndb.com/covers/'.$barcode.'.jpg'); for finding cover images
@@ -71,40 +72,54 @@ class ActivateScannerButton extends Component
                 $this->books[$barcode]['author'] = '-';
 
                 $this->books[$barcode]['img'] = '-';
+
+                Dialog::toast('Could not find Book');
             }
 
             // array_push($this->books,$this->datas); //for 0-9 array key's instead
         }
+
+        }catch(\Exception $exception){
+            Dialog::toast('Fetch Failed');
+        }
+
+
+        
     }
 
     public function scrape(){
         foreach($this->barcodes as $barcode){
-            $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
+            try{
+                $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$barcode);
 
-            $this->books[$barcode]['isbn'] = $barcode;
+                $this->books[$barcode]['isbn'] = $barcode;
 
-            foreach($html->find('h1') as $e){
-               $this->books[$barcode]['title'] = $e->innertext;
-            }
-
-            foreach($html->find('img') as $e){
-                $this->images[$barcode][] = $e->src;
-            }
-
-            foreach ($html->find('p') as $e) {
-                $strip = explode(" ", strip_tags($e->innertext.'<br>'), 2);
-                if(isset($strip[1])){
-                    $this->scraps[$strip[0]] = $strip[1];
+                foreach($html->find('h1') as $e){
+                $this->books[$barcode]['title'] = $e->innertext;
                 }
-            }
 
-            if(isset($this->scraps['Author:'])){
-                $this->books[$barcode]['author'] = $this->scraps['Author:'];
-            }elseif(isset($this->scraps['Authors:'])){
-                $this->books[$barcode]['author'] = $this->scraps['Authors:'];
-            }
+                foreach($html->find('img') as $e){
+                    $this->images[$barcode][] = $e->src;
+                }
 
-            $this->books[$barcode]['img'] = $this->images[$barcode][0];
+                foreach ($html->find('p') as $e) {
+                    $strip = explode(" ", strip_tags($e->innertext.'<br>'), 2);
+                    if(isset($strip[1])){
+                        $this->scraps[$strip[0]] = $strip[1];
+                    }
+                }
+
+                if(isset($this->scraps['Author:'])){
+                    $this->books[$barcode]['author'] = $this->scraps['Author:'];
+                }elseif(isset($this->scraps['Authors:'])){
+                    $this->books[$barcode]['author'] = $this->scraps['Authors:'];
+                }
+
+                $this->books[$barcode]['img'] = $this->images[$barcode][0];
+            }catch(\Exception $exception){
+                Dialog::toast('Scrape Failed');
+            };
+           
         }
     }
 
