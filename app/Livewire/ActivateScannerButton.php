@@ -8,6 +8,7 @@ use Native\Mobile\Events\Scanner\CodeScanned; //Event fired
 use Native\Mobile\Facades\Dialog; //Toast message on Android
 use Native\Mobile\Attributes\OnNative; //NativePHP Listener
 use Illuminate\Support\Facades\Http;
+use App\Models\Book;
 
 use voku\helper\HtmlDomParser;
 
@@ -16,7 +17,7 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $barcodes = ['9780753555187']; 
+    public $barcodes = ['9061340799']; 
 
     public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
@@ -24,7 +25,7 @@ class ActivateScannerButton extends Component
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
-        ->formats(['ean13']);
+        ->formats(['ean10']);
     }
 
     public function dump(){
@@ -121,6 +122,16 @@ class ActivateScannerButton extends Component
             };
            
         }
+    }
+
+    public function save(){
+        Book::create([
+            'isbn' => '',
+            'title' => '',
+            'author' => '',
+            'img_url' => '',
+            'completed' => true
+        ]);
     }
 
     public function render()

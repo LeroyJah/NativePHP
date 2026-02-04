@@ -35,11 +35,10 @@
         </div>
         @foreach($books as $book)
         <div class="grid grid-cols-9 border-2 bg-white">
-            <div class="border-2 border-gray-200 col-span-2 text-center break-words">$book->isbn</div>
-            <div class="border-2 border-gray-200 text-center col-span-2"></div>
-            <div class="border-2 border-gray-200 text-center col-span-2"></div>
-            <div class="border-2 border-gray-200 col-span-3">
-            </div>
+            <div class="border-2 border-gray-200 col-span-2 text-center break-words">{{ $book->isbn }}</div>
+            <div class="border-2 border-gray-200 text-center col-span-2">{{ $book->isbn }}</div>
+            <div class="border-2 border-gray-200 text-center col-span-2">{{ $book->author }}</div>
+            <div class="border-2 border-gray-200 col-span-3">{{ $book->img_url }}</div>
         </div>
         @endforeach
     </div>
