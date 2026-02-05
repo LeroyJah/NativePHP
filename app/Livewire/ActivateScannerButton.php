@@ -60,19 +60,19 @@ class ActivateScannerButton extends Component
                 $this->books[$barcode]['author'] = $responseObject['ISBN:'.$barcode]['details']['authors'][0]['name'];
 
                 if(isset($responseObject['ISBN:'.$barcode]['thumbnail_url'])){
-                    $this->books[$barcode]['img'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
+                    $this->books[$barcode]['img_url'] = $responseObject['ISBN:'.$barcode]['thumbnail_url'];
                 }else{
-                    $this->books[$barcode]['img'] = '-';
+                    $this->books[$barcode]['img_url'] = null;
                 }
 
             }else{
                 $this->books[$barcode]['isbn'] = $barcode;
 
-                $this->books[$barcode]['title'] = '-';
+                $this->books[$barcode]['title'] = null;
 
-                $this->books[$barcode]['author'] = '-';
+                $this->books[$barcode]['author'] = null;
 
-                $this->books[$barcode]['img'] = '-';
+                $this->books[$barcode]['img_url'] = null;
 
                 Dialog::toast('Could not find Book');
             }
@@ -116,7 +116,7 @@ class ActivateScannerButton extends Component
                     $this->books[$barcode]['author'] = $this->scraps['Authors:'];
                 }
 
-                $this->books[$barcode]['img'] = $this->images[$barcode][0];
+                $this->books[$barcode]['img_url'] = $this->images[$barcode][0];
             }catch(\Exception $exception){
                 Dialog::toast('Scrape Failed');
             };
@@ -126,14 +126,23 @@ class ActivateScannerButton extends Component
 
     public function save($barcode){
 
-        dd($this->books[$barcode]);
-        Book::create([
-            'isbn' => '',
-            'title' => '',
-            'author' => '',
-            'img_url' => '',
-            'completed' => true
-        ]);
+        if(isset($this->books[$barcode]['isbn'],$this->books[$barcode]['title'],$this->books[$barcode]['author'],$this->books[$barcode]['img_url'])){
+            Book::create([
+                'isbn' => $this->books[$barcode]['isbn'],
+                'title' => $this->books[$barcode]['title'],
+                'author' => $this->books[$barcode]['author'],
+                'img_url' => $this->books[$barcode]['img_url'],
+                'completed' => true
+            ]);
+
+            unset($this->books[$barcode]);
+            unset($this->barcodes[$barcode]);
+
+            Dialog::toast('Save Completed');
+        }else{
+            Dialog::toast('Save Failed');
+        }
+
     }
 
     public function render()

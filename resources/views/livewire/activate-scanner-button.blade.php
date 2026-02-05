@@ -24,8 +24,8 @@
                     @endif
                 </td>
                 <td class="border-2 border-gray-200 px-1">
-                    @if(isset($books[$barcode]['img']))
-                    <img class="mx-auto" src="{{ $books[$barcode]['img'] }}" alt="Couldn't load image">
+                    @if(isset($books[$barcode]['img_url']))
+                    <img class="mx-auto" src="{{ $books[$barcode]['img_url'] }}" alt="Couldn't load image">
                     @endif
                 </td>
                 <td class="border-2 border-gray-200 px-1">
