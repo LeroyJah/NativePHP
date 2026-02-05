@@ -17,7 +17,7 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $barcodes = ['9061340799']; 
+    public $barcodes = []; 
 
     public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
@@ -25,7 +25,7 @@ class ActivateScannerButton extends Component
 
     public function scan(){
         Scanner::scan()->prompt('Scan Your Book')
-        ->formats(['ean10']);
+        ->formats(['ean13']);
     }
 
     public function dump(){
@@ -124,7 +124,9 @@ class ActivateScannerButton extends Component
         }
     }
 
-    public function save(){
+    public function save($barcode){
+
+        dd($this->books[$barcode]);
         Book::create([
             'isbn' => '',
             'title' => '',

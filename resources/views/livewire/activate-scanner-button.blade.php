@@ -6,6 +6,7 @@
                 <th class="border-2 border-purple-200">Title</th>
                 <th class="border-2 border-purple-200">Author</th>
                 <th class="border-2 border-purple-200">Image</th>
+                <th class="border-2 border-purple-200">Save()</th>
             </tr>
         </thead>
         <tbody>
@@ -13,12 +14,12 @@
             <tr>
                 <td class="border-2 border-gray-200 text-center px-1">{{ $barcode }}</td>
                 <td class="border-2 border-gray-200 px-1">
-                    @if(isset($books[$barcode]))
+                    @if(isset($books[$barcode]['title']))
                         {{ $books[$barcode]['title'] }}
                     @endif
                 </td> 
                 <td class="border-2 border-gray-200 px-1">
-                    @if(isset($books[$barcode]))
+                    @if(isset($books[$barcode]['author']))
                         {{ $books[$barcode]['author'] }}
                     @endif
                 </td>
@@ -27,12 +28,17 @@
                     <img class="mx-auto" src="{{ $books[$barcode]['img'] }}" alt="Couldn't load image">
                     @endif
                 </td>
+                <td class="border-2 border-gray-200 px-1">
+                    @if(isset($books[$barcode]))
+                        <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="save({{ $barcode }})" wire:loading.class="bg-green-800 px-1 rounded text-white m-1">Save</button>
+                    @endif
+                </td>
             </tr>
             @endforeach
         </tbody>
     </table>
     </div>
-    <div class="flex justify-center">
+    <div class="flex justify-center p-1">
         <button class="bg-red-300 px-1 rounded text-white" wire:click="">Check Connection</button>
     </div>
     <div class="flex w-full rounded mt-2 text-white bg-purple-600 h-1/10" wire:click="scan()">
