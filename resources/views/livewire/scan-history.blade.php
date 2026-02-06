@@ -35,7 +35,14 @@
         </div>
         @foreach($books as $book)
         <div class="grid grid-cols-9 border-2 bg-white">
-            <div class="border-2 border-gray-200 col-span-2 text-center break-words">{{ $book->isbn }}</div>
+            <div class="border-2 border-gray-200 col-span-2 text-center break-words">
+                {{ $book->isbn }}
+                <button class="border-2 bg-red-200 h-fit rounded border-red-600 px-1 " wire:click="deleteAlert( {{ $book->id }} )" wire:loading.class="bg-red-400 h-fit rounded px-1 text-white">
+                    <svg class="w-6 h-6 text-gray-800 dark:text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                    </svg>
+                </button>
+            </div>
             <div class="border-2 border-gray-200 text-center col-span-2 break-words">{{ $book->title }}</div>
             <div class="border-2 border-gray-200 text-center col-span-2">{{ $book->author }}</div>
             <div class="border-2 border-gray-200 col-span-3">
