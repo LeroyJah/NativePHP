@@ -3,7 +3,9 @@
 namespace App\Livewire;
 use App\Models\Book;
 use Native\Mobile\Facades\Dialog;
-use Natie\Mobile\Events\Alert\ButtonPressed;
+// use Natie\Mobile\Events\Alert\ButtonPressed;
+use App\Events\BarCodeScanned;
+use Native\Mobile\Attributes\OnNative;
 
 use Livewire\Component;
 
@@ -23,16 +25,17 @@ class ScanHistory extends Component
     }
 
     public function deleteAlert($id){
-        Dialog::alert('Confirm','Are you sure?',['Delete','Cancel'])->id($id)->event(ButtonPressed::class);
+        Dialog::alert('Confirm','Are you sure?',['Delete','Cancel'])->id($id)->event(BarCodeScanned::class);
     }
 
-    #[OnNative(ButtonPressed::class)]
+    #[OnNative(BarcodeScanned::class)]
     public function delete($index, $label, $id = null){
-        dd($id);
-        $row = Book::find($id);
-        $row->delete();
+        if($index === 0 ){
+            $row = Book::find($id);
+            $row->delete();
 
-        return redirect('/');
+            return redirect('/');
+        }
     }
 
     public function render()
