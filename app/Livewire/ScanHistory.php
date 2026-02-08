@@ -6,6 +6,7 @@ use Native\Mobile\Facades\Dialog;
 // use Natie\Mobile\Events\Alert\ButtonPressed;
 use App\Events\BarCodeScanned;
 use Native\Mobile\Attributes\OnNative;
+use Native\Mobile\Facades\Haptics;
 
 use Livewire\Component;
 
@@ -22,6 +23,10 @@ class ScanHistory extends Component
     public function buttonIsClicked()
     {
         $this->buttonStatus == false ? $this->buttonStatus = true : $this->buttonStatus = false;
+        // for( $i = 0; $i <= 4; $i +=1 ){
+        //     Haptics::vibrate();
+        //     sleep($i);
+        // }
     }
 
     public function deleteAlert($id){
@@ -34,7 +39,8 @@ class ScanHistory extends Component
             $row = Book::find($id);
             $row->delete();
 
-            return redirect('/');
+            $this->books = Book::all();
+            Dialog::toast('Book Removed');
         }
     }
 
