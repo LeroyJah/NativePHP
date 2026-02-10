@@ -3,10 +3,10 @@
 namespace App\Livewire;
 use App\Models\Book;
 use Native\Mobile\Facades\Dialog;
-// use Natie\Mobile\Events\Alert\ButtonPressed;
 use App\Events\BarCodeScanned;
 use Native\Mobile\Attributes\OnNative;
 use Native\Mobile\Facades\Haptics;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 use Livewire\Component;
 
@@ -42,6 +42,15 @@ class ScanHistory extends Component
             $this->books = Book::all();
             Dialog::toast('Book Removed');
         }
+    }
+
+    public function createPdf(){
+        $pdf = Pdf::loadView('scanner');
+
+
+        return response()->streamDownload(function () use ($pdf){
+            echo $pdf->stream();
+        }, 'books.pdf');
     }
 
     public function render()

@@ -1,5 +1,8 @@
 <div class="w-full">
     <div>
+        <a><button class="text-white bg-blue-400 px-1" wire:click="createPdf">Create PDF</button></a>
+    </div>
+    <div>
         <div class="grid grid-cols-9 border-2 bg-white">
             <div class="border-2 border-purple-200 text-center col-span-2">Barcode</div>
             <div class="border-2 border-purple-200 text-center col-span-2">Title</div>

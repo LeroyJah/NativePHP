@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ScanController;
 use App\Livewire\ActivateScannerButton;
-// use Livewire\livewire;
 
 Route::get('/', function () {
     return view('welcome');

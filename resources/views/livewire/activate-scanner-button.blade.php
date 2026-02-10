@@ -53,7 +53,7 @@
         <button class="border-2 border-purple-200 h-fit rounded px-1" wire:click="scrape" wire:loading.class="bg-purple-200 h-fit rounded px-1">
             Scrape Baby!
         </button>
-        <!-- <button class="border-2 border-green-200 h-fit rounded px-1" wire:click="dump" wire:loading.class="bg-green-200 h-fit rounded px-1">dd()</button> -->
+        <button class="border-2 border-green-200 h-fit rounded px-1" wire:click="dump" wire:loading.class="bg-green-200 h-fit rounded px-1">dd()</button>
     </div>
     <div class="h-1/10">
 
