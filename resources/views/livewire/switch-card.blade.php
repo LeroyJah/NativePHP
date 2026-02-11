@@ -7,20 +7,20 @@
         <!-- flip-card-inner -->
         <div class="{{ $toggleSwitch ? 'flip-card-inner' : 'flip-card-inner-click' }}">
 
-
-
             <!-- flip-card-front -->
             <div class="flip-card-front">
                 <img src="{{ asset('IMG/'.$role2.'.png') }}" alt="" style="width: 200px; height: 240px">
             </div>
 
-
-
             <!-- flip-card-back -->
             <div class="flip-card-back">
                 <img src="{{ asset('IMG/'.$role1.'.png') }}" alt="Placeholder Card" style="width: 200px; height: 240px">
             </div>
+            
         </div>
+    </div>
+    <div>
+        <img src="{{ asset('IMG/Student.png') }}" alt="">
     </div>
     <div style="display: flex; justify-content: space-between; margin: 0 0 10px; max-width: 200px;">
         <button class="roleButton" wire:click="changeRole('Student')">Student</button>

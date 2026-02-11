@@ -45,7 +45,7 @@ class ScanHistory extends Component
     }
 
     public function createPdf(){
-        $pdf = Pdf::loadView('scanner');
+        $pdf = Pdf::loadView('pdf');
 
 
         return response()->streamDownload(function () use ($pdf){
