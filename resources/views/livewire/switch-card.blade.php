@@ -20,7 +20,7 @@
         </div>
     </div>
     <div>
-        <img src="{{ asset('IMG/Student.png') }}" alt="">
+        <img src="{{ public_path('IMG/Student.png') }}" alt="">
     </div>
     <div style="display: flex; justify-content: space-between; margin: 0 0 10px; max-width: 200px;">
         <button class="roleButton" wire:click="changeRole('Student')">Student</button>

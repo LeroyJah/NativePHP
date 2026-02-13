@@ -19,6 +19,6 @@
             Silent Bookclub
         </div>
     </div>
-    <livewire:switch-card/>
+    <livewire:pdf-scan-history/>
 </body>
 </html>

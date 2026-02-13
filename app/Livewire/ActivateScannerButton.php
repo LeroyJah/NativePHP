@@ -17,7 +17,7 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $barcodes = []; 
+    public $barcodes = ['9781634502535','9781846680793']; 
 
     public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
