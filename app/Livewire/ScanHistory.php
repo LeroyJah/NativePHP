@@ -52,15 +52,21 @@ class ScanHistory extends Component
         //     Dialog::toast('Could not create pdf');
         // }
 
+
+        try{
             foreach($this->books as $book)
-            {
-                $contents = file_get_contents($book->img_url);
-                $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
-                Storage::disk('public')->put($name,$contents);
+                {
+                    $contents = file_get_contents($book->img_url);
+                    $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
 
-                dd('look at your storage folder');
+                    file_put_contents('covers/'.$name, $contents);
+                    // Storage::disk('public')->put('covers/'.$name,$contents);
 
-            }
+                }
+        }catch(\Exception $exception){
+            Dialog::toast('Could not create pdf');
+        }
+
 
         $pdf = Pdf::loadView('pdf');
 
