@@ -7,7 +7,7 @@ use App\Events\BarCodeScanned;
 use Native\Mobile\Attributes\OnNative;
 // use Native\Mobile\Facades\Haptics;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Storage;
+use Illuminate\Support\Facades\Storage;
 
 use Livewire\Component;
 
@@ -46,14 +46,23 @@ class ScanHistory extends Component
     }
 
     public function createPdf(){
-        foreach($this->books as $book){
-            $contents = file_get_contents($book->img_url);
-            Storage::put('cover.jpg',$contents);
-            dd('Check your storage folder');
-        }
+        // try{
+
+        // catch(\Exception $exception){
+        //     Dialog::toast('Could not create pdf');
+        // }
+
+            foreach($this->books as $book)
+            {
+                $contents = file_get_contents($book->img_url);
+                $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
+                Storage::disk('public')->put($name,$contents);
+
+                dd('look at your storage folder');
+
+            }
 
         $pdf = Pdf::loadView('pdf');
-
 
         return response()->streamDownload(function () use ($pdf){
             echo $pdf->stream();
