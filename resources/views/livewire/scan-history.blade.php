@@ -1,6 +1,6 @@
 <div class="w-full">
     <div>
-        <a><button class="text-white bg-blue-400 px-1" wire:click="createPdf">Create PDF</button></a>
+        <a><button class="text-white bg-blue-400 px-1" wire:click="createPdf" wire:loading.class="text-white bg-blue-600 px-1">Create PDF</button></a>
     </div>
     <div>
         <div class="grid grid-cols-9 border-2 bg-white">

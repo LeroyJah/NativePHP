@@ -83,8 +83,6 @@ class ActivateScannerButton extends Component
         }catch(\Exception $exception){
             Dialog::toast('Fetch Failed');
         }
-
-
         
     }
 

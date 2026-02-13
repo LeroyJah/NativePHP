@@ -7,6 +7,7 @@ use App\Events\BarCodeScanned;
 use Native\Mobile\Attributes\OnNative;
 // use Native\Mobile\Facades\Haptics;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Storage;
 
 use Livewire\Component;
 
@@ -45,7 +46,11 @@ class ScanHistory extends Component
     }
 
     public function createPdf(){
-        dd(storage_path('IMG/Student.png'));
+        foreach($this->books as $book){
+            $contents = file_get_contents($book->img_url);
+            Storage::put('cover.jpg',$contents);
+            dd('Check your storage folder');
+        }
 
         $pdf = Pdf::loadView('pdf');
 
