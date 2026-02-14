@@ -14,6 +14,6 @@ Route::get('/scannerView', function () {
     return view('scanner');
 });
 
-// Route::get('/pdf', function () {
-//     return view('pdf');
-// });
+Route::get('/pdf', function () {
+    return view('pdf');
+});

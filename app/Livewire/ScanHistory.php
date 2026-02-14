@@ -65,11 +65,17 @@ class ScanHistory extends Component
             Dialog::toast('Could not create pdf');
         }
 
-        // $pdf = Pdf::loadView('pdf');
+        
 
-        // $pdf->save('storage/pdf/books.pdf');
+        $pdf = Pdf::loadView('pdf');
 
-        Share::file(title: 'Share', text: 'Do you wish to share this book list?', filePath: storage_path('app/public/covers/9781846680793.jpg'));
+        if(!is_dir(public_path('PDF'))){
+            mkdir(public_path('PDF'));
+        }
+
+        $pdf->save(public_path('PDF/books.pdf'));
+
+        Share::file(title: 'Share', text: 'Do you wish to share this book list?', filePath: public_path('PDF/books.pdf'));
 
         // return response()->streamDownload(function () use ($pdf){
         //     echo $pdf->stream();
