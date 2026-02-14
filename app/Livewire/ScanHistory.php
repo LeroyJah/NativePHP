@@ -8,6 +8,7 @@ use Native\Mobile\Attributes\OnNative;
 // use Native\Mobile\Facades\Haptics;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
+use Native\Mobile\Facades\Share;
 
 use Livewire\Component;
 
@@ -16,6 +17,8 @@ class ScanHistory extends Component
     public $buttonStatus = false;
 
     public $books;
+
+    public $covers = [];
 
     public function mount(){
         $this->books = Book::all();
@@ -46,33 +49,31 @@ class ScanHistory extends Component
     }
 
     public function createPdf(){
-        // try{
-
-        // catch(\Exception $exception){
-        //     Dialog::toast('Could not create pdf');
-        // }
-
-
         try{
             foreach($this->books as $book)
                 {
+                    //using the DB string to both name and save the image
                     $contents = file_get_contents($book->img_url);
-                    $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
+                    // $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
+                    $this->covers[$book->title] = $book->isbn.'.jpg';
 
-                    file_put_contents('covers/'.$name, $contents);
-                    // Storage::disk('public')->put('covers/'.$name,$contents);
+                    // file_put_contents('covers/'.$name, $contents);
+                    Storage::disk('public')->put('covers/'.$book->isbn.'.jpg',$contents);
 
                 }
         }catch(\Exception $exception){
             Dialog::toast('Could not create pdf');
         }
 
+        // $pdf = Pdf::loadView('pdf');
 
-        $pdf = Pdf::loadView('pdf');
+        // $pdf->save('storage/pdf/books.pdf');
 
-        return response()->streamDownload(function () use ($pdf){
-            echo $pdf->stream();
-        }, 'books.pdf');
+        Share::file(title: 'Share', text: 'Do you wish to share this book list?', filePath: storage_path('app/public/covers/9781846680793.jpg'));
+
+        // return response()->streamDownload(function () use ($pdf){
+        //     echo $pdf->stream();
+        // }, 'books.pdf');
     }
 
     public function render()

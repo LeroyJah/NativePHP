@@ -16,7 +16,7 @@
 <body class="h-screen">
     <div class="nativephp-safe-area">
         <div class="fixed top-0 left-0 w-full bg-purple-200 text-center">
-            Silent Bookclub
+            Silent Bookclub {{ date("d-m-Y") }}
         </div>
     </div>
     <livewire:pdf-scan-history/>
