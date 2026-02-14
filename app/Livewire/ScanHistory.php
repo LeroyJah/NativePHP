@@ -9,6 +9,7 @@ use Native\Mobile\Attributes\OnNative;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 use Native\Mobile\Facades\Share;
+use Native\Mobile\Facades\File;
 
 use Livewire\Component;
 
@@ -57,15 +58,17 @@ class ScanHistory extends Component
                     // $name = substr($book->img_url, strrpos($book->img_url,'/') + 1);
                     $this->covers[$book->title] = $book->isbn.'.jpg';
 
-                    // file_put_contents('covers/'.$name, $contents);
-                    Storage::disk('public')->put('covers/'.$book->isbn.'.jpg',$contents);
+                    if(!is_dir(public_path('COVERS'))){
+                        mkdir(public_path('COVERS'));
+                    }
+                    file_put_contents(public_path('COVERS/'.$book->isbn.'.jpg'), $contents);
+                    // Storage::disk('public')->put('covers/'.$book->isbn.'.jpg',$contents);
 
+                    // File::move(storage_path('app/public/covers/'.$book->isbn.'.jpg'),public_path('COVERS/'.$book->isbn.'.jpg'));
                 }
         }catch(\Exception $exception){
             Dialog::toast('Could not create pdf');
         }
-
-        
 
         $pdf = Pdf::loadView('pdf');
 

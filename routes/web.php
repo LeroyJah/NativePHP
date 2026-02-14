@@ -6,10 +6,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Route::get('/scannerView', function () {
-//     return view('scanner');
-// });
-
 Route::get('/scannerView', function () {
     return view('scanner');
 });

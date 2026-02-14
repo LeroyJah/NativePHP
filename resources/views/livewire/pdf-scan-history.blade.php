@@ -12,7 +12,7 @@
             <td>{{ $book->title}}</td>
             <td>{{ $book->author}}</td>
             <td>
-                <img src="{{ storage_path('app/public/covers/'.$book->isbn.'.jpg') }}" alt="Book_Cover" width="100" height="200">
+                <img src="{{ public_path('COVERS/'.$book->isbn.'.jpg') }}" alt="Book_Cover" width="100" height="200">
             </td>
         </tr>
         @endforeach
