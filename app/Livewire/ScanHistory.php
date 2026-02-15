@@ -10,6 +10,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 use Native\Mobile\Facades\Share;
 use App\Events\RetryFetch;
+use Illuminate\Support\Facades\Http;
+use voku\helper\HtmlDomParser;
 
 use Livewire\Component;
 
@@ -44,17 +46,31 @@ class ScanHistory extends Component
 
     #[OnNative(RetryFetch::class)]
     public function delete($index, $label, $id = null){ //$index is the position of the button, $label is the text on the button, $id is database id of the current row
-        if($index === 0 ){//scrape
+        if($index === 1 ){//fetch
             $row = Book::find($id);
-
-            dd($row->isbn);
 
             $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$row->isbn.'&jscmd=details&format=json');
 
-            $this->books = Book::all();
-            Dialog::toast('Book Removed');
-        }elseif($index === 1){//fetch
+            $responseObject = $response->json();
 
+            dd($responseObject);
+
+            $this->books = Book::all();
+            Dialog::toast('Book Refreshed');
+        }elseif($index === 0){//scrape
+            try{
+                $row = Book::find($id);
+                $html = HtmlDomParser::file_get_html('https://isbnsearch.org/isbn/'.$row->isbn);
+
+                foreach($html->find('h1') as $e){
+                    $row->title = $e->innertext;
+                    }
+
+            }catch(\Exception $exception){
+                dd($exception);
+            }
+
+            $row->save();        
         }
     }
 
