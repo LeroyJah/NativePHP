@@ -9,6 +9,7 @@ use Native\Mobile\Attributes\OnNative;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 use Native\Mobile\Facades\Share;
+use App\Events\RetryFetch;
 
 use Livewire\Component;
 
@@ -37,8 +38,28 @@ class ScanHistory extends Component
         Dialog::alert('Confirm','Are you sure?',['Delete','Cancel'])->id($id)->event(BarCodeScanned::class);
     }
 
+    public function refreshRow($id){
+        Dialog::alert('Refresh','Which method would you prefer?',['Scrape','Fetch'])->id($id)->event(RetryFetch::class);
+    }
+
+    #[OnNative(RetryFetch::class)]
+    public function delete($index, $label, $id = null){ //$index is the position of the button, $label is the text on the button, $id is database id of the current row
+        if($index === 0 ){//scrape
+            $row = Book::find($id);
+
+            dd($row->isbn);
+
+            $response = Http::get('http://openlibrary.org/api/books?bibkeys=ISBN:'.$row->isbn.'&jscmd=details&format=json');
+
+            $this->books = Book::all();
+            Dialog::toast('Book Removed');
+        }elseif($index === 1){//fetch
+
+        }
+    }
+
     #[OnNative(BarcodeScanned::class)]
-    public function delete($index, $label, $id = null){
+    public function deleteBook($index, $label, $id = null){
         if($index === 0 ){
             $row = Book::find($id);
             $row->delete();
@@ -53,20 +74,22 @@ class ScanHistory extends Component
             foreach($this->books as $book)
                 {
                     //using the DB string to both name and save the image
-                    $contents = file_get_contents($book->img_url);
+                    if($book->img_url){
+                        $contents = file_get_contents($book->img_url);
 
-                    if(is_dir(public_path('COVERS'))){
+                        if(is_dir(public_path('COVERS'))){
                         Storage::deleteDirectory(public_path('COVERS'));
-                    }
+                        }
 
-                    if(!is_dir(public_path('COVERS'))){
+                        if(!is_dir(public_path('COVERS'))){
                         mkdir(public_path('COVERS'));
+                        }
+
+                        file_put_contents(public_path('COVERS/'.$book->isbn.'.jpg'), $contents);
+                        // Storage::disk('public')->put('covers/'.$book->isbn.'.jpg',$contents);
+
+                        // File::move(storage_path('app/public/covers/'.$book->isbn.'.jpg'),public_path('COVERS/'.$book->isbn.'.jpg'));
                     }
-
-                    file_put_contents(public_path('COVERS/'.$book->isbn.'.jpg'), $contents);
-                    // Storage::disk('public')->put('covers/'.$book->isbn.'.jpg',$contents);
-
-                    // File::move(storage_path('app/public/covers/'.$book->isbn.'.jpg'),public_path('COVERS/'.$book->isbn.'.jpg'));
                 }
         }catch(\Exception $exception){
             dd($exception->getMessage());

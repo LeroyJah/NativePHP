@@ -46,7 +46,13 @@
                     </svg>
                 </button>
             </div>
-            <div class="border-2 border-gray-200 text-center col-span-2 break-words">{{ $book->title }}</div>
+            <div class="border-2 border-gray-200 text-center col-span-2 break-words">
+                @if(isset($book->title))
+                {{ $book->title }}
+                @else
+                <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="refreshRow({{ $book->id }})">Refresh</button>
+                @endif
+            </div>
             <div class="border-2 border-gray-200 text-center col-span-2">{{ $book->author }}</div>
             <div class="border-2 border-gray-200 col-span-3">
                 <img src="{{ $book->img_url }}" alt="Empty">
