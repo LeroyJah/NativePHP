@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('isbn');
-            $table->string('title');
-            $table->string('author');
-            $table->string('img_url');
+            $table->string('title')->nullable();
+            $table->string('author')->nullable();
+            $table->string('img_url')->nullable();
             $table->boolean('completed')->default(false);
             $table->timestamps();
         });

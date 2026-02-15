@@ -17,7 +17,7 @@ class ActivateScannerButton extends Component
 
     public $books= []; //the finished product
 
-    public $barcodes = []; 
+    public $barcodes = ['9780143111726']; 
 
     public $scraps = []; //all scraped <p> tags on the page and placed into an array
 
@@ -138,7 +138,11 @@ class ActivateScannerButton extends Component
 
             Dialog::toast('Save Completed');
         }else{
-            Dialog::toast('Save Failed');
+            Book::create([
+                'isbn' => $barcode,
+                'completed' => false
+            ]);
+            Dialog::toast('Save Incomplete');
         }
 
     }

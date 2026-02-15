@@ -29,9 +29,7 @@
                     @endif
                 </td>
                 <td class="border-2 border-gray-200 px-1">
-                    @if(isset($books[$barcode]))
-                        <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="save({{ $barcode }})" wire:loading.class="bg-green-800 px-1 rounded text-white m-1">Save</button>
-                    @endif
+                    <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="save({{ $barcode }})" wire:loading.class="bg-green-800 px-1 rounded text-white m-1">Save</button>
                 </td>
             </tr>
             @endforeach
