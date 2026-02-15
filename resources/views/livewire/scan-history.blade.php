@@ -47,13 +47,15 @@
                 </button>
             </div>
             <div class="border-2 border-gray-200 text-center col-span-2 break-words">
-                @if(isset($book->title))
                 {{ $book->title }}
+            </div>
+            <div class="border-2 border-gray-200 text-center col-span-2">
+            @if(isset($book->author))
+                {{ $book->author }}
                 @else
-                <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="refreshRow({{ $book->id }})">Refresh</button>
+                    <button class="bg-green-500 px-1 rounded text-white m-1" wire:click="refreshRow({{ $book->id }})" wire:loading.class="bg-green-800 px-1 rounded text-white m-1">Refresh</button>
                 @endif
             </div>
-            <div class="border-2 border-gray-200 text-center col-span-2">{{ $book->author }}</div>
             <div class="border-2 border-gray-200 col-span-3">
                 <img src="{{ $book->img_url }}" alt="Empty">
             </div>

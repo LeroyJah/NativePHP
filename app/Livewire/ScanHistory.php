@@ -23,6 +23,8 @@ class ScanHistory extends Component
 
     public $covers = [];
 
+    public $temp_img = [];
+
     public function mount(){
         $this->books = Book::all();
     }
@@ -66,11 +68,21 @@ class ScanHistory extends Component
                     $row->title = $e->innertext;
                     }
 
+                foreach($html->find('img') as $e){
+                    $this->temp_img[] = $e->src;
+                }
+
+                $row->img_url = $this->temp_img[0];
+
+                $this->temp_img = [];
+
+                $row->save();  
+
+                $this->books = Book::all();
+
             }catch(\Exception $exception){
                 dd($exception);
-            }
-
-            $row->save();        
+            }      
         }
     }
 
